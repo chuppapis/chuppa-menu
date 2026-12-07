@@ -1,0 +1,211 @@
+:root {
+  --bg: #0e0e10;
+  --card: #18181b;
+  --text: #efeff1;
+  --text-muted: #adadb8;
+  --accent: #9146ff;
+  --live: #eb0400;
+  --border: #2a2a2d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding: 16px;
+  padding-bottom: 40px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Шапка */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-top: 8px;
+}
+
+.avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #9146ff, #bf94ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+}
+
+.header h1 {
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.header p {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* Статус */
+.status-card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  text-align: center;
+  border: 1px solid var(--border);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  background: #333;
+  color: #aaa;
+}
+
+.status-badge.live {
+  background: var(--live);
+  color: white;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(235, 4, 0, 0.5); }
+  70% { box-shadow: 0 0 0 10px rgba(235, 4, 0, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(235, 4, 0, 0); }
+}
+
+.status-text {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-bottom: 16px;
+}
+
+.btn-twitch {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 15px;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn-twitch:active {
+  transform: scale(0.97);
+  background: #772ce8;
+}
+
+/* Секции */
+.section {
+  margin-bottom: 28px;
+}
+
+.section h2 {
+  font-size: 17px;
+  margin-bottom: 12px;
+  font-weight: 600;
+}
+
+/* Расписание */
+.schedule {
+  background: var(--card);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.schedule-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule-item:last-child {
+  border-bottom: none;
+}
+
+.day {
+  font-weight: 500;
+}
+
+.time {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.note {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  padding-left: 4px;
+}
+
+/* Ссылки */
+.links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.link-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 10px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 500;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.link-btn:active {
+  transform: scale(0.96);
+  background: #222;
+}
+
+.link-btn .icon {
+  font-size: 26px;
+}
+
+.link-btn.telegram:active { background: #1a3a4a; }
+.link-btn.instagram:active { background: #3a1a2a; }
+.link-btn.youtube:active { background: #3a1a1a; }
+.link-btn.discord:active { background: #1a1a3a; }
+.link-btn.donate:active { background: #2a1a3a; }
+.link-btn.twitch:active { background: #2a1a3a; }
+
+footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 13px;
+  margin-top: 10px;
+}
